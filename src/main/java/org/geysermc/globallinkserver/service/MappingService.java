@@ -31,7 +31,7 @@ public final class MappingService {
                         VALUES (?::uuid, ?, ?::timestamptz)
                         ON CONFLICT (id) DO
                           UPDATE SET username = EXCLUDED.username, detected_at = EXCLUDED.detected_at
-                          WHERE c.detected_at <= EXCLUDED.detected_at AND c.username != EXCLUDED.username""")) {
+                          WHERE c.detected_at < EXCLUDED.detected_at AND c.username != EXCLUDED.username""")) {
                     query.setString(1, uuid.toString());
                     query.setString(2, username);
                     query.setString(3, Instant.ofEpochMilli(retrievedAtMillis).toString());
@@ -52,7 +52,7 @@ public final class MappingService {
                         VALUES (?::xuid, ?, ?::timestamptz)
                         ON CONFLICT (xuid) DO
                           UPDATE SET gamertag = EXCLUDED.gamertag, detected_at = EXCLUDED.detected_at
-                          WHERE c.detected_at <= EXCLUDED.detected_at AND c.gamertag != EXCLUDED.gamertag""")) {
+                          WHERE c.detected_at < EXCLUDED.detected_at AND c.gamertag != EXCLUDED.gamertag""")) {
                     query.setLong(1, xuid);
                     query.setString(2, gamertag);
                     query.setString(3, issuedAtInstant.toString());
@@ -60,7 +60,7 @@ public final class MappingService {
                 }
                 try (PreparedStatement query = connection.prepareStatement("""
                         INSERT INTO playfab_identity (id, xuid, detected_at)
-                        VALUES (?, ?, ?)
+                        VALUES (?, ?, ?::timestamptz)
                         ON CONFLICT (id) DO NOTHING""")) {
                     query.setString(1, playfabId);
                     query.setLong(2, xuid);
