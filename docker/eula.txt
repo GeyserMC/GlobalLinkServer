@@ -1,0 +1,2 @@
+# By building/deploying this image you accept the Minecraft EULA (https://aka.ms/MinecraftEULA).
+eula=true

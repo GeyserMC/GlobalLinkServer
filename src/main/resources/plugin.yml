@@ -12,3 +12,7 @@ dependencies:
       load: OMIT
       required: true
       join-classpath: false
+    FastAsyncWorldEdit:
+      load: BEFORE
+      required: true
+      join-classpath: true

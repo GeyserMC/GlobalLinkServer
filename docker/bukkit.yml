@@ -1,0 +1,15 @@
+settings:
+  allow-end: false
+  connection-throttle: 1000
+  shutdown-message: Server closed
+spawn-limits:
+  monsters: 0
+  animals: 0
+  water-animals: 0
+  water-ambient: 0
+  ambient: 0
+ticks-per:
+  autosave: 0
+worlds:
+  world:
+    generator: GlobalLinkServer

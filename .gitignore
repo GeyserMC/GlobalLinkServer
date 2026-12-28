@@ -7,6 +7,16 @@
 !.github
 !.github/**
 !Dockerfile
+!.dockerignore
+!versions.lock
+
+# Don't ignore the container build context
+!docker
+!docker/**
+
+# Don't ignore CI helper scripts
+!scripts
+!scripts/**
 
 # Don't ignore specific gradle files and folders
 !gradle

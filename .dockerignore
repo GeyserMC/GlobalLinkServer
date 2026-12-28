@@ -1,0 +1,8 @@
+# Keep the build context tiny: only the built plugin jar and the baked config files are needed.
+*
+!docker
+!build
+build/*
+!build/libs
+build/libs/*
+!build/libs/GlobalLinkPlugin.jar

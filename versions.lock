@@ -1,0 +1,26 @@
+# Pinned runtime component versions for the container image.
+# Auto-managed by .github/workflows/build.yml.
+# Every component except MC_VERSION tracks its latest upstream build automatically.
+#
+# MC_VERSION is the anchor: it must match the plugin's paperDevBundle in build.gradle.kts.
+# Automatically bumping MC_VERSION is much scarier and not needed because we automatically update
+# ViaVersion/ViaBackwards for Java and Geyser for Bedrock.
+MC_VERSION=1.21.11
+
+PAPER_VERSION=1.21.11-133
+PAPER_URL=https://fill-data.papermc.io/v1/objects/2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1/paper-1.21.11-133.jar
+
+GEYSER_VERSION=2.13.0-b1358
+GEYSER_URL=https://download.geysermc.org/v2/projects/geyser/versions/2.13.0/builds/1358/downloads/spigot
+
+FLOODGATE_VERSION=2.2.5-b143
+FLOODGATE_URL=https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/143/downloads/spigot
+
+VIAVERSION_VERSION=5.13.2
+VIAVERSION_URL=https://hangar.papermc.io/api/v1/projects/ViaVersion/versions/5.13.2/PAPER/download
+
+VIABACKWARDS_VERSION=5.13.2
+VIABACKWARDS_URL=https://hangar.papermc.io/api/v1/projects/ViaBackwards/versions/5.13.2/PAPER/download
+
+FAWE_VERSION=2.16.3
+FAWE_URL=https://cdn.modrinth.com/data/z4HZZnLr/versions/lmHhJ4ZF/FastAsyncWorldEdit-Paper-2.16.3.jar

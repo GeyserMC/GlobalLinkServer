@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2025 GeyserMC
+ * Copyright (c) 2021-2026 GeyserMC
  * Licensed under the MIT license
  * @link https://github.com/GeyserMC/GlobalLinkServer
  */
@@ -9,7 +9,8 @@ import org.bukkit.Location;
 
 public record Config(
     Database database,
-    Location spawn
+    Location spawn,
+    World world
 ) {
     public record Database(
             String hostname,
@@ -17,5 +18,10 @@ public record Config(
             String password,
             String database,
             int maxPoolSize
+    ) {}
+
+    public record World(
+            String schematicPath,
+            boolean pasteOnStart
     ) {}
 }

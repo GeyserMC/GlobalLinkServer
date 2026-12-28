@@ -5,6 +5,7 @@ hikari = "7.0.2"
 postgresql = "42.7.8"
 fastutil = "8.5.2"
 checker-qual = "3.21.1"
+worldedit = "7.3.6"
 
 indra = "3.1.2"
 paperweight = "2.0.0-beta.19"
@@ -15,6 +16,9 @@ geyser-core = { module = "org.geysermc.geyser:core", version.ref = "geyser" }
 floodgate-api = { group = "org.geysermc.floodgate", name = "api", version.ref = "floodgate" }
 hikaricp = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
 postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+
+worldedit-core = { module = "com.sk89q.worldedit:worldedit-core", version.ref = "worldedit" }
+worldedit-bukkit = { module = "com.sk89q.worldedit:worldedit-bukkit", version.ref = "worldedit" }
 
 fastutil-int-int-maps = { group = "com.nukkitx.fastutil", name = "fastutil-int-int-maps", version.ref = "fastutil" }
 fastutil-int-object-maps = { group = "com.nukkitx.fastutil", name = "fastutil-int-object-maps", version.ref = "fastutil" }

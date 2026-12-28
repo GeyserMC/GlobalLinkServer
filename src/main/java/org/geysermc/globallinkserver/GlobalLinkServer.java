@@ -11,6 +11,8 @@ import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import io.papermc.paper.plugin.lifecycle.event.LifecycleEventManager;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -28,11 +30,13 @@ import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerCommandSendEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.generator.ChunkGenerator;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.geysermc.floodgate.api.FloodgateApi;
 import org.geysermc.geyser.GeyserImpl;
+import org.geysermc.globallinkserver.config.Config;
 import org.geysermc.globallinkserver.config.ConfigReader;
 import org.geysermc.globallinkserver.handler.CommandHandler;
 import org.geysermc.globallinkserver.handler.JoinHandler;
@@ -46,6 +50,8 @@ import org.geysermc.globallinkserver.service.LinkLookupService;
 import org.geysermc.globallinkserver.service.MappingService;
 import org.geysermc.globallinkserver.util.MultiConditionSet;
 import org.geysermc.globallinkserver.util.Utils;
+import org.geysermc.globallinkserver.world.SchematicPaster;
+import org.geysermc.globallinkserver.world.VoidChunkGenerator;
 
 @SuppressWarnings("UnstableApiUsage")
 public class GlobalLinkServer extends JavaPlugin implements Listener {
@@ -67,7 +73,11 @@ public class GlobalLinkServer extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
-        var config = ConfigReader.readConfig(this);
+        var config = ConfigReader.readConfig();
+
+        if (config.world().pasteOnStart()) {
+            loadLobby(config);
+        }
 
         var playerManager = new PlayerManager(FloodgateApi.getInstance(), GeyserImpl.getInstance());
         var databaseManager = new DatabaseManager(config);
@@ -161,6 +171,28 @@ public class GlobalLinkServer extends JavaPlugin implements Listener {
     @Override
     public void onDisable() {
         playerIdleTracker.close();
+    }
+
+    @Override
+    public ChunkGenerator getDefaultWorldGenerator(String worldName, String id) {
+        // The spawn world is empty; the lobby is pasted in from a schematic on enable.
+        return new VoidChunkGenerator();
+    }
+
+    private void loadLobby(Config config) {
+        World world = config.spawn().getWorld();
+        File schematic = new File(config.world().schematicPath());
+        if (!schematic.isFile()) {
+            throw new IllegalStateException("Lobby schematic not found at " + schematic.getAbsolutePath());
+        }
+
+        getLogger().info("Pasting lobby schematic %s into world '%s'".formatted(schematic, world.getName()));
+        try {
+            SchematicPaster.paste(schematic, world);
+        } catch (IOException e) {
+            throw new IllegalStateException("Could not load the lobby schematic", e);
+        }
+        getLogger().info("Lobby schematic pasted.");
     }
 
     @EventHandler

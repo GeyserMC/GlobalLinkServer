@@ -12,6 +12,9 @@ dependencies {
 
     compileOnly(libs.geyser.core)
     compileOnly(libs.floodgate.api)
+    // Compiled against the WorldEdit API, provided at runtime by FastAsyncWorldEdit
+    compileOnly(libs.worldedit.core) { isTransitive = false }
+    compileOnly(libs.worldedit.bukkit) { isTransitive = false }
     implementation(libs.hikaricp)
     implementation(libs.postgresql)
     implementation(libs.bundles.fastutil)
@@ -47,6 +50,7 @@ repositories {
 
     maven("https://repo.opencollab.dev/main")
     maven("https://repo.papermc.io/repository/maven-public/")
+    maven("https://maven.enginehub.org/repo/")
 
     mavenCentral()
 
