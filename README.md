@@ -41,5 +41,14 @@ The container image additionally accepts two optional launcher overrides:
 - `MEMORY` (used for both `-Xms` and `-Xmx`; default `1G`)
 - `JVM_FLAGS` (defaults to a set of Aikar's G1GC flags)
 
+### Geyser
+
+Bedrock players need port 19132 over both TCP and UDP. These options are needed when running in e.g. Kubernetes:
+
+| Variable | Description |
+| --- | --- |
+| `GEYSER_BEDROCK_SIGNALING_ADVERTISE_ADDRESSES` | The public IP that Bedrock players connect to, when the server doesn't have that IP itself. |
+| `GEYSER_ADVANCED_BEDROCK_HAPROXY_PROTOCOL_WHITELISTED_IPS` | The IP of the proxy that handles HTTPS, which has to use the PROXY protocol. The TCP side of Geyser is plain HTTP. |
+
 Server-level configuration (`server.properties`, `bukkit.yml`, ...) is baked into the container image.
 

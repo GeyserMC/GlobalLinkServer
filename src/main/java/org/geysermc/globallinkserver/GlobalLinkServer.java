@@ -30,7 +30,6 @@ import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerCommandSendEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.generator.ChunkGenerator;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -51,7 +50,6 @@ import org.geysermc.globallinkserver.service.MappingService;
 import org.geysermc.globallinkserver.util.MultiConditionSet;
 import org.geysermc.globallinkserver.util.Utils;
 import org.geysermc.globallinkserver.world.SchematicPaster;
-import org.geysermc.globallinkserver.world.VoidChunkGenerator;
 
 @SuppressWarnings("UnstableApiUsage")
 public class GlobalLinkServer extends JavaPlugin implements Listener {
@@ -171,12 +169,6 @@ public class GlobalLinkServer extends JavaPlugin implements Listener {
     @Override
     public void onDisable() {
         playerIdleTracker.close();
-    }
-
-    @Override
-    public ChunkGenerator getDefaultWorldGenerator(String worldName, String id) {
-        // The spawn world is empty; the lobby is pasted in from a schematic on enable.
-        return new VoidChunkGenerator();
     }
 
     private void loadLobby(Config config) {

@@ -27,18 +27,18 @@ RUN apk add --no-cache bash curl tini \
     && curl -fSL --retry 3 "${FLOODGATE_URL}"    -o plugins/floodgate-spigot.jar \
     && curl -fSL --retry 3 "${VIAVERSION_URL}"   -o plugins/ViaVersion.jar \
     && curl -fSL --retry 3 "${VIABACKWARDS_URL}" -o plugins/ViaBackwards.jar \
-    && curl -fSL --retry 3 "${FAWE_URL}"         -o plugins/FastAsyncWorldEdit.jar
+    && curl -fSL --retry 3 "${FAWE_URL}"         -o plugins/FastAsyncWorldEdit.jar \
+    # The server writes to its own directory, see USER
+    && chmod -R g=u .
 
 # The plugin jar, built by the workflow before `docker build`.
 COPY build/libs/GlobalLinkPlugin.jar plugins/GlobalLinkPlugin.jar
 
 # Baked server configuration. These live in the image at SERVER_DIR; runtime volumes mount elsewhere
 # (e.g. /schematics) so they are never shadowed.
-COPY docker/server.properties ./server.properties
-COPY docker/bukkit.yml        ./bukkit.yml
-COPY docker/eula.txt          ./eula.txt
-COPY docker/entrypoint.sh     /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+# Group-writable, because Paper rewrites its configuration on startup.
+COPY --chmod=664 docker/server.properties docker/bukkit.yml docker/eula.txt ./
+COPY --chmod=755 docker/entrypoint.sh /entrypoint.sh
 
 # Record what was baked, for image labels / debugging.
 LABEL org.opencontainers.image.title="GlobalLinkServer" \
@@ -46,6 +46,11 @@ LABEL org.opencontainers.image.title="GlobalLinkServer" \
       org.geysermc.globallink.mc-version="${MC_VERSION}"
 
 EXPOSE 25565/tcp
+# Bedrock uses both: TCP to set up the connection, UDP to play
+EXPOSE 19132/tcp
 EXPOSE 19132/udp
+
+# No need to run as root. Any other user works as well, as long as it is in the root group.
+USER 1000:0
 
 ENTRYPOINT ["/sbin/tini", "--", "/entrypoint.sh"]

@@ -10,6 +10,3 @@ spawn-limits:
   ambient: 0
 ticks-per:
   autosave: 0
-worlds:
-  world:
-    generator: GlobalLinkServer
