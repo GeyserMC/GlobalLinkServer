@@ -10,8 +10,8 @@ MC_VERSION=1.21.11
 PAPER_VERSION=1.21.11-133
 PAPER_URL=https://fill-data.papermc.io/v1/objects/2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1/paper-1.21.11-133.jar
 
-GEYSER_VERSION=2.13.0-b1359
-GEYSER_URL=https://download.geysermc.org/v2/projects/geyser/versions/2.13.0/builds/1359/downloads/spigot
+GEYSER_VERSION=2.13.0-b1360
+GEYSER_URL=https://download.geysermc.org/v2/projects/geyser/versions/2.13.0/builds/1360/downloads/spigot
 
 FLOODGATE_VERSION=2.2.5-b143
 FLOODGATE_URL=https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/143/downloads/spigot
